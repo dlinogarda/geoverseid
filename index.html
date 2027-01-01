@@ -20,7 +20,8 @@
 @font-face{font-family:Nunito;src:url(assets/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 *{box-sizing:border-box;min-width:0}
 html{background:#0b1b3a;color-scheme:dark}
-body{margin:0;min-height:100vh;min-height:100svh;color:#fff;font:600 17px/1.5 Nunito,"Noto Sans",system-ui,sans-serif;overflow-x:clip;position:relative;
+body{margin:0;color:#fff;font:600 17px/1.5 Nunito,"Noto Sans",system-ui,sans-serif}
+.page{position:relative;width:100%;min-height:100vh;min-height:100svh;overflow:hidden;
 background:radial-gradient(circle 2px at 12% 9%,#fff 50%,#0000),radial-gradient(circle 1.5px at 84% 6%,#fff 50%,#0000),radial-gradient(circle 1.5px at 91% 25%,#9fe6ff 50%,#0000),radial-gradient(circle 2px at 6% 33%,#9fe6ff 50%,#0000),radial-gradient(circle 1.5px at 47% 3%,#fff 50%,#0000),linear-gradient(#0b1b3a,#15406f)}
 main{display:grid;max-width:480px;margin:auto;padding:24px max(18px,env(safe-area-inset-right)) 32px max(18px,env(safe-area-inset-left));text-align:center}
 header img{width:60px;height:60px;display:block;margin:0 auto 6px}
@@ -46,7 +47,6 @@ a:focus-visible{outline:3px solid #ffc24c;outline-offset:3px}
 .msg a{display:inline-block;padding:9px 0;color:#fff;font-weight:800;text-underline-offset:4px;text-decoration-thickness:2px}
 .note{margin-top:14px;max-width:none;font-size:13px;color:#c3d3e6;text-shadow:0 1px 6px #071429}
 @media(min-width:860px){
-body{overflow:hidden auto}
 main{max-width:1180px;min-height:100svh;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:60px;padding:32px 48px;text-align:left}
 header{grid-area:2/1}.links{grid-area:3/1;margin-top:26px}
 header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
@@ -57,6 +57,7 @@ header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
 </style>
 </head>
 <body>
+<div class="page">
 <main>
   <header>
     <img src="assets/logo.png" alt="" width="256" height="256">
@@ -88,5 +89,6 @@ header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
     <p class="note">Dr. Doom: gambar buatan sendiri, tidak terafiliasi dengan Marvel.</p>
   </div>
 </main>
+</div>
 </body>
 </html>
