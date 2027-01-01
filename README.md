@@ -6,3 +6,11 @@ Halaman tautan dan kontak GeoverseID: https://dlinogarda.com/geoverseid/
 - `assets/`: logo, maskot, bola Bumi, dan font.
 
 Sumber: garis pantai dari Natural Earth 1:50m (domain publik), ikon dari Simple Icons (CC0), font Nunito (SIL OFL 1.1, `assets/nunito-LICENSE.txt`). Logo dan maskot milik GeoverseID, kecuali Dr. Doom: gambar buatan sendiri, tidak terafiliasi dengan Marvel.
+
+## Logo
+
+Folder `logo/`: 4096 x 4096 piksel, rasio 1:1, latar dan huruf G transparan.
+
+- `logo_2d`: SVG (tidak pecah di ukuran berapa pun), PNG, WebP
+- `logo_3d`: tampak depan, PNG dan WebP
+- `logo_3d_miring`: tampak miring, PNG dan WebP
