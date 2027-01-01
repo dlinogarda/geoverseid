@@ -11,7 +11,7 @@
 <meta property="og:title" content="GeoverseID">
 <meta property="og:description" content="Belajar Bumi dari angkasa: penginderaan jauh, GIS, dan AI dalam bahasa Indonesia. Semua akun resmi GeoverseID ada di sini.">
 <meta property="og:url" content="https://dlinogarda.com/geoverseid/">
-<meta property="og:image" content="https://dlinogarda.com/geoverseid/assets/og.png?v=2">
+<meta property="og:image" content="https://dlinogarda.com/geoverseid/assets/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -26,10 +26,11 @@ main{display:grid;max-width:480px;margin:auto;padding:24px max(18px,env(safe-are
 header img{width:60px;height:60px;display:block;margin:0 auto 6px}
 h1{font-size:38px;line-height:1.05;font-weight:900;margin:0 0 6px;letter-spacing:-.01em}
 p{margin:0 auto;max-width:34ch;text-wrap:balance}
-.scene{position:relative;height:296px;margin-top:8px}
-.scene img{width:auto;height:auto;position:absolute;left:50%;transform:translateX(-50%)}
-.scene .globe{width:580px;max-width:none;top:138px}
-.scene .bird{height:150px;top:0}
+.scene{--g:min(149vw,620px);position:relative;height:calc(var(--g)*.5);margin-top:6px}
+.world{position:absolute;left:50%;top:calc(var(--g)*.215);width:var(--g);height:var(--g);margin-left:calc(var(--g)*-.5)}
+.globe{display:block;width:100%;height:100%}
+.m{position:absolute;left:0;bottom:50%;width:100%;height:50%;transform:rotate(var(--a));pointer-events:none}
+.m img{position:absolute;left:50%;bottom:calc(100% - var(--g)*.006);height:calc(var(--g)*var(--h));width:auto;max-width:none;transform:translateX(-50%)}
 .links{position:relative}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 li a{display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 20px;border-radius:18px;background:#faf7ed;color:#172b4f;text-decoration:none;box-shadow:0 4px 0 #0a1c3d;transition:transform .15s,background .15s}
@@ -42,14 +43,14 @@ li a:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1c3d}
 a:focus-visible{outline:3px solid #ffc24c;outline-offset:3px}
 .msg{margin-top:22px;text-shadow:0 1px 6px #071429}
 .msg a{display:inline-block;padding:9px 0;color:#fff;font-weight:800;text-underline-offset:4px;text-decoration-thickness:2px}
+.note{margin-top:14px;max-width:none;font-size:13px;color:#c3d3e6;text-shadow:0 1px 6px #071429}
 @media(min-width:860px){
 body{overflow:hidden auto}
 main{max-width:1180px;min-height:100svh;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:60px;padding:32px 48px;text-align:left}
 header{grid-area:2/1}.links{grid-area:3/1;margin-top:26px}
 header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
-.scene{grid-area:1/2/5/3;height:auto;margin:0}
-.scene .globe{width:920px;top:calc(50% - 60px)}
-.scene .bird{height:330px;top:calc(50% - 374px)}
+.scene{--g:clamp(540px,calc(90vw - 226px),1010px);grid-area:1/2/5/3;height:auto;margin:0}
+.world{top:calc(50% - var(--g)*.13)}
 }
 @media(prefers-reduced-motion:reduce){li a{transition:none}}
 </style>
@@ -61,9 +62,18 @@ header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
     <h1>GeoverseID</h1>
     <p>Belajar Bumi dari angkasa: penginderaan jauh, GIS, dan AI</p>
   </header>
-  <div class="scene">
-    <img class="globe" src="assets/globe.svg?v=2" alt="Bola Bumi dengan Indonesia berwarna hijau terang" width="1000" height="1000">
-    <img class="bird" src="assets/pinguin.webp" alt="Pinguin berkacamata dengan syal teal melambaikan sayap" width="627" height="760">
+  <div class="scene" role="img" aria-label="Delapan maskot GeoverseID berkumpul di atas bola Bumi, pinguin di tengah">
+    <div class="world">
+      <img class="globe" src="assets/globe.svg?v=2" alt="" width="1000" height="1000">
+      <div class="m" style="--a:-21deg;--h:0.1"><img src="assets/sat.webp" alt="" style="margin-bottom:calc(var(--g)*0.13)"></div>
+      <div class="m" style="--a:21deg;--h:0.1"><img src="assets/meteor.webp" alt="" style="margin-bottom:calc(var(--g)*0.13)"></div>
+      <div class="m" style="--a:-37deg;--h:0.104"><img src="assets/doom.webp" alt=""></div>
+      <div class="m" style="--a:-25.5deg;--h:0.098"><img src="assets/momo.webp" alt=""></div>
+      <div class="m" style="--a:-14deg;--h:0.104"><img src="assets/oren.webp" alt=""></div>
+      <div class="m" style="--a:14.5deg;--h:0.106"><img src="assets/robo.webp" alt=""></div>
+      <div class="m" style="--a:27.5deg;--h:0.122"><img src="assets/bumi.webp" alt=""></div>
+      <div class="m" style="--a:0deg;--h:0.165"><img src="assets/pinguin.webp" alt=""></div>
+    </div>
   </div>
   <div class="links">
     <ul>
@@ -74,6 +84,7 @@ header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
       <li><a href="https://www.facebook.com/people/Geoverse-ID/61598045453355/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><b>Facebook</b><span>Geoverse ID</span></a></li>
     </ul>
     <p class="msg">Mau bertanya atau bekerja sama?<br><a href="https://ig.me/m/geoverseid" target="_blank" rel="noopener">Kirim pesan lewat Instagram</a></p>
+    <p class="note">Dr. Doom: gambar buatan sendiri, tidak terafiliasi dengan Marvel.</p>
   </div>
 </main>
 </body>
