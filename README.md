@@ -14,3 +14,4 @@ Folder `logo/`: 4096 x 4096 piksel, rasio 1:1, latar dan huruf G transparan.
 - `logo_2d`: SVG (tidak pecah di ukuran berapa pun), PNG, WebP
 - `logo_3d`: tampak depan, PNG dan WebP
 - `logo_3d_miring`: tampak miring, PNG dan WebP
+- `GeoverseID_logo.zip`: ketujuh berkas di atas dalam satu unduhan
