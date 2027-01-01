@@ -1,6 +1,6 @@
 # GeoverseID
 
-Halaman tautan dan kontak GeoverseID: https://dlinogarda.com/GeoverseID/
+Halaman tautan dan kontak GeoverseID: https://dlinogarda.com/geoverseid/
 
 - `index.html`: seluruh halaman, tanpa proses build. Untuk mengganti tautan, ubah `href` di dalam `<ul>`.
 - `assets/`: logo, maskot, bola Bumi, dan font.
