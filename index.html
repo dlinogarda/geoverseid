@@ -11,7 +11,7 @@
 <meta property="og:title" content="GeoverseID">
 <meta property="og:description" content="Belajar Bumi dari angkasa: penginderaan jauh, GIS, dan AI dalam bahasa Indonesia. Semua akun resmi GeoverseID ada di sini.">
 <meta property="og:url" content="https://dlinogarda.com/geoverseid/">
-<meta property="og:image" content="https://dlinogarda.com/geoverseid/assets/og.png?v=9">
+<meta property="og:image" content="https://dlinogarda.com/geoverseid/assets/og.png?v=10">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png?v=2">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
@@ -22,8 +22,9 @@
 html{background:#0b1b3a;color-scheme:dark}
 body{margin:0;color:#fff;font:600 17px/1.5 Nunito,"Noto Sans",system-ui,sans-serif}
 .page{position:relative;width:100%;min-height:100vh;min-height:100svh;overflow:hidden;
-background:radial-gradient(circle 2px at 12% 9%,#fff 50%,#0000),radial-gradient(circle 1.5px at 84% 6%,#fff 50%,#0000),radial-gradient(circle 1.5px at 91% 25%,#9fe6ff 50%,#0000),radial-gradient(circle 2px at 6% 33%,#9fe6ff 50%,#0000),radial-gradient(circle 1.5px at 47% 3%,#fff 50%,#0000),linear-gradient(#0b1b3a,#15406f)}
-main{display:grid;max-width:480px;margin:auto;padding:24px max(18px,env(safe-area-inset-right)) 20px max(18px,env(safe-area-inset-left));text-align:center}
+background:linear-gradient(#0b1b3a,#15406f)}
+#sky{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;display:grid;max-width:480px;margin:auto;padding:24px max(18px,env(safe-area-inset-right)) 20px max(18px,env(safe-area-inset-left));text-align:center}
 header img{width:60px;height:60px;display:block;margin:0 auto 6px}
 h1{font-size:38px;line-height:1.05;font-weight:900;margin:0 0 6px;letter-spacing:-.01em}
 p{margin:0 auto;max-width:34ch;text-wrap:balance}
@@ -33,6 +34,9 @@ p{margin:0 auto;max-width:34ch;text-wrap:balance}
 .m{position:absolute;left:0;bottom:50%;width:100%;height:50%;transform:translate(calc(var(--g)*var(--dx)),calc(var(--g)*var(--dy))) rotate(var(--a));pointer-events:none}
 .m img{position:absolute;left:50%;bottom:calc(100% - var(--g)*.006);height:calc(var(--g)*var(--h));width:auto;max-width:none;transform:translateX(-50%)}
 .fly{position:absolute;left:25.6%;top:10.8%;height:calc(var(--g)*.106);width:auto;transform:translate(-50%,-50%) rotate(8deg)}
+.fly,.float img{animation:float 5s ease-in-out infinite alternate}
+.float+.float img{animation-duration:3.7s;animation-delay:-2s}
+@keyframes float{from{translate:0 -3%}to{translate:0 6%}}
 .links{position:relative}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 li a{display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 20px;border-radius:18px;background:#faf7ed;color:#172b4f;text-decoration:none;box-shadow:0 4px 0 #0a1c3d;transition:transform .15s,background .15s}
@@ -52,11 +56,12 @@ header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
 .scene{--dx:0;--dy:0;--g:clamp(540px,calc(90vw - 226px),1010px);grid-area:1/2/5/3;height:auto;margin:0}
 .world{top:calc(50% - var(--g)*.13)}
 }
-@media(prefers-reduced-motion:reduce){li a{transition:none}}
+@media(prefers-reduced-motion:reduce){li a{transition:none}.fly,.float img{animation:none}}
 </style>
 </head>
 <body>
 <div class="page">
+<canvas id="sky" aria-hidden="true"></canvas>
 <main>
   <header>
     <img src="assets/logo_2d.webp" alt="" width="512" height="512">
@@ -66,8 +71,8 @@ header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
   <div class="scene" role="img" aria-label="Delapan maskot GeoverseID berkumpul di atas bola Bumi, pinguin di tengah">
     <div class="world">
       <img class="globe" src="assets/globe.svg?v=2" alt="" width="1000" height="1000">
-      <div class="m" style="--a:-21deg;--h:0.1"><img src="assets/sat.webp" alt="" style="margin-bottom:calc(var(--g)*0.13)"></div>
-      <div class="m" style="--a:21deg;--h:0.1"><img src="assets/meteor.webp" alt="" style="margin-bottom:calc(var(--g)*0.13)"></div>
+      <div class="m float" style="--a:-21deg;--h:0.1"><img src="assets/sat.webp" alt="" style="margin-bottom:calc(var(--g)*0.13)"></div>
+      <div class="m float" style="--a:21deg;--h:0.1"><img src="assets/meteor.webp" alt="" style="margin-bottom:calc(var(--g)*0.13)"></div>
       <div class="m" style="--a:-25.5deg;--h:0.098"><img src="assets/momo.webp" alt=""></div>
       <div class="m" style="--a:-14deg;--h:0.104"><img src="assets/oren.webp" alt=""></div>
       <div class="m" style="--a:14.5deg;--h:0.106"><img src="assets/robo.webp" alt=""></div>
@@ -88,5 +93,61 @@ header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
   </div>
 </main>
 </div>
+<script>
+{
+// Stars and satellites: the same formulas as the animated backgrounds of the GeoverseID videos.
+const cv=document.getElementById('sky'),c=cv.getContext('2d'),page=cv.parentNode,globe=document.querySelector('.globe'),logo=document.querySelector('header img'),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let W,H,k,G,B,stars=[],seed=21;
+const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pool=Array.from({length:420},()=>[rnd(),rnd(),.5+rnd()*.95,rnd()*TAU]);
+function size(){
+  const d=Math.min(devicePixelRatio||1,2),b=page.getBoundingClientRect(),g=globe.getBoundingClientRect();
+  W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  k=Math.max(.46,Math.min(.8,W/1500));G={x:g.left-b.left+g.width/2,y:g.top-b.top+g.height/2,r:g.width/2};
+  const l=logo.getBoundingClientRect();B={x:l.left-b.left+l.width/2,y:l.top-b.top+l.height/2,r:l.width/2};
+  const text=[...document.querySelectorAll('h1,header p,.msg')].map(e=>{const q=document.createRange();q.selectNodeContents(e);return q.getBoundingClientRect()});
+  stars=pool.slice(0,Math.min(420,W*H/3600|0)).filter(([u,v])=>!text.some(q=>u*W>q.left-b.left-8&&u*W<q.right-b.left+8&&v*H>q.top-b.top-6&&v*H<q.bottom-b.top+6));      // none behind the text
+}
+function dot(x,y,r,f){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=f;c.fill()}
+function sky(t){
+  stars.forEach(([u,v,r,ph],i)=>{
+    const x=u*W,y=v*H;
+    if(i%6){dot(x,y,r,`rgba(255,255,255,${.85*(.62+.38*Math.sin(1.7*t+ph))*(1-.5*v)})`);return}
+    const a=Math.pow(.5+.5*Math.sin(.9*t+ph),3),l=(4+5.5*r)*(.3+.7*a);            // a few bright ones that sparkle
+    c.fillStyle=`rgba(${i%2?'255,240,200':'190,235,255'},${.35+.65*a})`;c.beginPath();
+    for(let q=0;q<8;q++){const e=q%2?l*.13:l,w=q*Math.PI/4;c.lineTo(x+e*Math.sin(w),y-e*Math.cos(w))}
+    c.fill();dot(x,y,r*.8,`rgba(255,255,255,${.6+.4*a})`);
+  });
+}
+function satellite(x,y,k,rot,t,ph){
+  c.globalAlpha=Math.max(0,Math.min(1,(Math.hypot(x-B.x,y-B.y)-B.r*1.1-34*k)/(40*k)));      // fades out behind the logo, whose G is open
+  for(let h=0;h<2;h++){const u=(t*.32+h/2+ph)%1;c.beginPath();c.arc(x,y,(26+50*u)*k,0,TAU);c.lineWidth=2.4*k;c.strokeStyle=`rgba(140,242,230,${.34*(1-u)})`;c.stroke()}
+  c.save();c.translate(x,y);c.rotate(rot);c.scale(k,k);
+  for(const s of[-1,1]){
+    c.fillStyle='#bfccdb';c.fillRect(s*11-(s<0?6:0),-1.6,6,3.2);
+    const x0=s>0?16:-44;c.fillStyle='#2961cc';c.fillRect(x0,-9.5,28,19);c.lineWidth=1.1;c.strokeStyle='rgba(191,224,255,.9)';c.strokeRect(x0,-9.5,28,19);
+    c.beginPath();for(let q=1;q<4;q++){c.moveTo(x0+7*q,-9.5);c.lineTo(x0+7*q,9.5)}c.moveTo(x0,0);c.lineTo(x0+28,0);c.stroke();
+  }
+  const g=c.createLinearGradient(-11,0,11,0);g.addColorStop(0,'#ffd673');g.addColorStop(1,'#e0992e');
+  c.fillStyle=g;c.fillRect(-11,-13,22,25);c.lineWidth=1.6;c.strokeStyle='#fff2cc';c.strokeRect(-11,-13,22,25);
+  dot(0,14,5.4,'#ebf2ff');dot(0,14,2.2,'#5c6f8c');c.restore();c.globalAlpha=1;
+}
+function line(){c.setLineDash([2,7]);c.lineWidth=1.4;c.strokeStyle='rgba(255,217,128,.36)';c.stroke();c.setLineDash([])}
+function orbits(t){
+  const y0=46*k+12,dip=70*k,Y=x=>y0+dip*((x-W*.52)/(W*.52))**2,L=W+160*k;       // high orbit across the sky
+  c.beginPath();for(let x=-10;x<=W+10;x+=10)c.lineTo(x,Y(x));line();
+  for(let i=0;i<2;i++){const x=(20*(.5+k)*t+i*L/2+L*.12)%L-80*k;satellite(x,Y(x),k,Math.atan(2*dip*(x-W*.52)/(W*.52)**2)-.12,t,i*.3)}
+  const R=G.r*1.15;c.beginPath();c.arc(G.x,G.y,R,0,TAU);line();                // low orbit around the Earth, the other way
+  for(let i=0;i<4;i++){const a=-(t*3.2+i*90+62)*Math.PI/180,x=G.x+R*Math.cos(a),y=G.y+R*Math.sin(a);satellite(x,y,k*.86,a+Math.PI/2,t,i*.21)}
+}
+function draw(t){c.clearRect(0,0,W,H);sky(t);orbits(t)}
+let last=0;
+function loop(n){if(still.matches)return;if(n-last>30){last=n;draw(n/1000)}requestAnimationFrame(loop)}
+function start(){size();draw(performance.now()/1000)}
+new ResizeObserver(start).observe(page);globe.addEventListener('load',start);still.addEventListener('change',()=>requestAnimationFrame(loop));
+start();requestAnimationFrame(loop);
+}
+</script>
 </body>
 </html>
