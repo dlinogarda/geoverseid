@@ -26,10 +26,10 @@ main{display:grid;max-width:480px;margin:auto;padding:24px max(18px,env(safe-are
 header img{width:60px;height:60px;display:block;margin:0 auto 6px}
 h1{font-size:38px;line-height:1.05;font-weight:900;margin:0 0 6px;letter-spacing:-.01em}
 p{margin:0 auto;max-width:34ch;text-wrap:balance}
-.scene{--g:min(149vw,620px);position:relative;height:calc(var(--g)*.5);margin-top:6px}
-.world{position:absolute;left:50%;top:calc(var(--g)*.215);width:var(--g);height:var(--g);margin-left:calc(var(--g)*-.5)}
+.scene{--g:min(149vw,620px);--dx:.045;--dy:.075;position:relative;height:calc(var(--g)*.394);margin-top:6px}
+.world{position:absolute;left:50%;top:calc(var(--g)*.14);width:var(--g);height:var(--g);margin-left:calc(var(--g)*-.5)}
 .globe{display:block;width:100%;height:100%}
-.m{position:absolute;left:0;bottom:50%;width:100%;height:50%;transform:rotate(var(--a));pointer-events:none}
+.m{position:absolute;left:0;bottom:50%;width:100%;height:50%;transform:translate(calc(var(--g)*var(--dx)),calc(var(--g)*var(--dy))) rotate(var(--a));pointer-events:none}
 .m img{position:absolute;left:50%;bottom:calc(100% - var(--g)*.006);height:calc(var(--g)*var(--h));width:auto;max-width:none;transform:translateX(-50%)}
 .links{position:relative}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -49,7 +49,7 @@ body{overflow:hidden auto}
 main{max-width:1180px;min-height:100svh;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:60px;padding:32px 48px;text-align:left}
 header{grid-area:2/1}.links{grid-area:3/1;margin-top:26px}
 header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
-.scene{--g:clamp(540px,calc(90vw - 226px),1010px);grid-area:1/2/5/3;height:auto;margin:0}
+.scene{--dx:0;--dy:0;--g:clamp(540px,calc(90vw - 226px),1010px);grid-area:1/2/5/3;height:auto;margin:0}
 .world{top:calc(50% - var(--g)*.13)}
 }
 @media(prefers-reduced-motion:reduce){li a{transition:none}}
@@ -67,7 +67,7 @@ header img{margin:0 0 10px;width:72px;height:72px}h1{font-size:52px}p{margin:0}
       <img class="globe" src="assets/globe.svg?v=2" alt="" width="1000" height="1000">
       <div class="m" style="--a:-21deg;--h:0.1"><img src="assets/sat.webp" alt="" style="margin-bottom:calc(var(--g)*0.13)"></div>
       <div class="m" style="--a:21deg;--h:0.1"><img src="assets/meteor.webp" alt="" style="margin-bottom:calc(var(--g)*0.13)"></div>
-      <div class="m" style="--a:-37deg;--h:0.104"><img src="assets/doom.webp" alt=""></div>
+      <div class="m" style="--a:-35.5deg;--h:0.104"><img src="assets/doom.webp" alt=""></div>
       <div class="m" style="--a:-25.5deg;--h:0.098"><img src="assets/momo.webp" alt=""></div>
       <div class="m" style="--a:-14deg;--h:0.104"><img src="assets/oren.webp" alt=""></div>
       <div class="m" style="--a:14.5deg;--h:0.106"><img src="assets/robo.webp" alt=""></div>
